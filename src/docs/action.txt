@@ -1,0 +1,35 @@
+# CombotAction — [ScreenName]CombotAction.kt
+Docs: https://gabrielbrasileiro.dev/combot
+
+CombotAction contains all UI interaction methods for a screen.
+
+## Rules
+- Extend CombotAction() with NO constructor parameters
+- Import Compose test finders explicitly — they are NOT inherited
+- Each method performs one logical user interaction
+- Use semantic locators: onNodeWithContentDescription, onNodeWithText, onNodeWithTag
+
+## Real-world example
+```kotlin
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import br.com.gabrielbrasileiro.combot.core.CombotAction
+
+class ProfileCombotAction : CombotAction() {
+
+    fun tapLoadButton() {
+        onNodeWithContentDescription("load_button").performClick()
+    }
+
+    fun tapRetryButton() {
+        onNodeWithTag("retry_button").performClick()
+    }
+
+    fun typeSearchQuery(query: String) {
+        onNodeWithTag("search_field").performTextInput(query)
+    }
+}
+```

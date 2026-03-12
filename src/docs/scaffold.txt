@@ -1,0 +1,114 @@
+// Combot scaffold — https://gabrielbrasileiro.dev/combot
+// Dependency: androidTestImplementation("com.github.GabrielBrasileiro:combot:VERSION")
+// Rename all 'SCREEN_NAME' occurrences to your feature name
+
+// FILE: SCREEN_NAMECombotSetup.kt
+
+import androidx.test.platform.app.InstrumentationRegistry
+import br.com.gabrielbrasileiro.combot.core.CombotSetup
+import io.mockk.mockk
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.loadKoinModules
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
+
+class SCREEN_NAMECombotSetup : CombotSetup() {
+
+    // private val myRepository = mockk<MyRepository>()
+
+    override fun onStart() {
+        startKoin {
+            androidContext(InstrumentationRegistry.getInstrumentation().context)
+        }
+        loadKoinModules(module {
+            // factory<MyRepository> { myRepository }
+        })
+    }
+
+    override fun onFinished() {
+        stopKoin()
+    }
+
+    // fun setupSuccessScenario() {
+    //     coEvery { myRepository.fetchData() } returns myData
+    // }
+}
+
+// FILE: SCREEN_NAMECombotAction.kt
+
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import br.com.gabrielbrasileiro.combot.core.CombotAction
+
+class SCREEN_NAMECombotAction : CombotAction() {
+
+    // fun tapMyButton() {
+    //     onNodeWithContentDescription("my_button").performClick()
+    // }
+
+    // fun typeInField(text: String) {
+    //     onNodeWithTag("my_field").performTextInput(text)
+    // }
+}
+
+// FILE: SCREEN_NAMECombotAssert.kt
+
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import br.com.gabrielbrasileiro.combot.core.CombotAssert
+
+class SCREEN_NAMECombotAssert : CombotAssert() {
+
+    // fun checkSuccessState() {
+    //     onNodeWithText("Expected text").assertExists()
+    // }
+
+    // fun checkErrorMessage() {
+    //     onNodeWithText("Error message").assertIsDisplayed()
+    // }
+}
+
+// FILE: SCREEN_NAMEComposeTest.kt
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import br.com.gabrielbrasileiro.combot.rule.createCombotRule
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+
+class SCREEN_NAMEComposeTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @get:Rule
+    val combotRule = createCombotRule(
+        rule = composeRule,
+        setup = ::SCREEN_NAMECombotSetup,
+        action = ::SCREEN_NAMECombotAction,
+        assert = ::SCREEN_NAMECombotAssert
+    )
+
+    @Before
+    fun setup() {
+        composeRule.setContent { SCREEN_NAMEScreen() }
+    }
+
+    @Test
+    fun myAction_shouldProduceExpectedResult_whenCondition(): Unit =
+        with(combotRule.arrangement) {
+            setup {
+                // setupSuccessScenario()
+            } action {
+                // tapMyButton()
+            } assert {
+                // checkSuccessState()
+            }
+        }
+}

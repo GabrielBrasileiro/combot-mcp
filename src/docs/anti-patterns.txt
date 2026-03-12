@@ -1,0 +1,76 @@
+# Combot — Anti-Patterns
+Docs: https://gabrielbrasileiro.dev/combot
+
+## 1. Wrong createCombotRule usage
+WRONG — generics or missing rule param:
+```kotlin
+val combotRule = createCombotRule<Setup, Action, Assert>()
+```
+CORRECT:
+```kotlin
+@get:Rule val composeRule = createComposeRule()
+@get:Rule val combotRule = createCombotRule(
+    rule = composeRule,
+    setup = ::AnyCombotSetup,
+    action = ::AnyCombotAction,
+    assert = ::AnyCombotAssert
+)
+```
+
+## 2. Wrong test body syntax
+WRONG:
+```kotlin
+combotRule.combot { }
+```
+CORRECT:
+```kotlin
+with(combotRule.arrangement) {
+    setup { setupScenario() } action { tapButton() } assert { checkResult() }
+}
+```
+
+## 3. CombotAssert with constructor params
+WRONG:
+```kotlin
+class AnyAssert : CombotAssert()
+```
+CORRECT:
+```kotlin
+class AnyAssert : CombotAssert()
+```
+Use GlobalContext.get().get<T>() inside assert methods to access Koin deps.
+
+## 4. Using composeRule prefix inside Action/Assert
+WRONG:
+```kotlin
+composeRule.onNodeWithTag("btn").performClick()
+```
+CORRECT:
+```kotlin
+onNodeWithTag("btn").performClick()
+```
+
+## 5. setContent inside createCombotRule
+WRONG:
+```kotlin
+createCombotRule(..., content = { AnyScreen() })
+```
+CORRECT:
+```kotlin
+@Before fun setup() { composeRule.setContent { AnyScreen() } }
+```
+
+## 6. Wrong test class name
+WRONG: AnyTest, AnyScreenTest, AnyUITest
+CORRECT: AnyScreenComposeTest  (always [ScreenName]ComposeTest)
+
+## 7. @RunWith on test class
+WRONG:
+```kotlin
+@RunWith(AndroidJUnit4::class)
+class AnyScreenComposeTest
+```
+CORRECT — no annotation needed:
+```kotlin
+class AnyScreenComposeTest
+```

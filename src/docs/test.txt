@@ -1,0 +1,91 @@
+# CombotTest — [ScreenName]ComposeTest.kt
+Docs: https://gabrielbrasileiro.dev/combot
+
+The test class wires Setup, Action, and Assert together via createCombotRule().
+
+## Rules
+- Class name: [ScreenName]ComposeTest  (always ends in ComposeTest)
+- NO @RunWith annotation
+- Two @get:Rule properties: composeRule then combotRule
+- setContent { YourScreen() } in @Before
+- Test body: `: Unit = with(combotRule.arrangement) { setup { } action { } assert { } }`
+
+## Real-world example
+```kotlin
+import androidx.compose.ui.test.junit4.createComposeRule
+import br.com.gabrielbrasileiro.combot.rule.createCombotRule
+import br.com.gabrielbrasileiro.example.presentation.combot.ProfileCombotAction
+import br.com.gabrielbrasileiro.example.presentation.combot.ProfileCombotAssert
+import br.com.gabrielbrasileiro.example.presentation.combot.ProfileCombotSetup
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+
+class ProfileScreenComposeTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @get:Rule
+    val combotRule = createCombotRule(
+        rule = composeRule,
+        setup = ::ProfileCombotSetup,
+        action = ::ProfileCombotAction,
+        assert = ::ProfileCombotAssert
+    )
+
+    @Before
+    fun setup() {
+        composeRule.setContent { ProfileScreen() }
+    }
+
+    @Test
+    fun tapLoadButton_shouldDisplayContent_whenSuccess(): Unit =
+        with(combotRule.arrangement) {
+            setup {
+                setupSuccessScenario()
+            } action {
+                tapLoadButton()
+            } assert {
+                checkContentIsDisplayed()
+            }
+        }
+
+    @Test
+    fun tapLoadButton_shouldDisplayError_whenRepositoryFails(): Unit =
+        with(combotRule.arrangement) {
+            setup {
+                setupErrorScenario()
+            } action {
+                tapLoadButton()
+            } assert {
+                checkErrorMessageIsDisplayed()
+            }
+        }
+
+    @Test
+    fun tapRetryButton_shouldLoadContent_whenPreviouslyFailed(): Unit =
+        with(combotRule.arrangement) {
+            setup {
+                setupSuccessScenario()
+            } action {
+                tapRetryButton()
+            } assert {
+                checkContentIsDisplayed()
+                checkRepositoryWasCalled()
+            }
+        }
+
+    @Test
+    fun tapLoadButton_shouldDisplayEmptyState_whenNoDataAvailable(): Unit =
+        with(combotRule.arrangement) {
+            setup {
+                setupErrorScenario()
+            } action {
+                tapLoadButton()
+            } assert {
+                checkEmptyStateIsDisplayed()
+            }
+        }
+}
+```

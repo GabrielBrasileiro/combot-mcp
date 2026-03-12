@@ -1,0 +1,42 @@
+# CombotAssert — [ScreenName]CombotAssert.kt
+
+Docs: https://gabrielbrasileiro.dev/combot
+
+CombotAssert contains all UI verification methods for a screen.
+
+## Rules
+- Extend CombotAssert() with NO constructor parameters
+- NEVER receive CombotSetup as a constructor parameter
+- Import Compose test finders and assertions explicitly — they are NOT inherited
+- Access Koin dependencies via GlobalContext.get().get<T>() when needed for mock verification
+
+## Real-world example
+```kotlin
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import br.com.gabrielbrasileiro.combot.core.CombotAssert
+import br.com.gabrielbrasileiro.example.domain.repository.ProfileRepository
+import io.mockk.verify
+import org.koin.core.context.GlobalContext
+
+class ProfileCombotAssert : CombotAssert() {
+
+    fun checkContentIsDisplayed() {
+        onNodeWithTag("profile_content").assertIsDisplayed()
+    }
+
+    fun checkErrorMessageIsDisplayed() {
+        onNodeWithText("Something went wrong. Please try again.").assertExists()
+    }
+
+    fun checkEmptyStateIsDisplayed() {
+        onNodeWithTag("empty_state").assertExists()
+    }
+
+    fun checkRepositoryWasCalled() {
+        verify { GlobalContext.get().get<ProfileRepository>().getProfile() }
+    }
+}
+```

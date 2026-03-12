@@ -1,0 +1,23 @@
+# How to add Combot
+
+## 1. settings.gradle.kts — add JitPack
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        maven { url = uri("https://jitpack.io") }
+    }
+}
+```
+
+## 2. build.gradle.kts (app module)
+```kotlin
+dependencies {
+    androidTestImplementation("com.github.GabrielBrasileiro:combot:VERSION")
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+
+    // Recommended companions
+    androidTestImplementation("io.mockk:mockk-android:<version>")
+    androidTestImplementation("io.insert-koin:koin-android:<version>")
+}
+```

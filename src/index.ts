@@ -1,0 +1,168 @@
+import { McpAgent } from "agents/mcp";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+
+import SCAFFOLD_TEMPLATE from "./docs/scaffold.txt";
+
+import DOC_OVERVIEW from "./docs/overview.txt";
+import DOC_IMPLEMENTATION from "./docs/implementation.txt";
+import DOC_SETUP from "./docs/setup.txt";
+import DOC_ACTION from "./docs/action.txt";
+import DOC_ASSERT from "./docs/assert.txt";
+import DOC_TEST from "./docs/test.txt";
+import DOC_ANTI_PATTERNS from "./docs/anti-patterns.txt";
+import DOC_FULL_EXAMPLE from "./docs/full-example.txt";
+
+// ─────────────────────────────────────────────
+// 🔖 Version & constants
+// ─────────────────────────────────────────────
+const COMBOT_VERSION = "1.0.6";
+const COMBOT_GROUP = "com.github.GabrielBrasileiro";
+const COMBOT_ARTIFACT = "combot";
+const COMBOT_DEP = `${COMBOT_GROUP}:${COMBOT_ARTIFACT}:${COMBOT_VERSION}`;
+const COMBOT_DOCS = "https://gabrielbrasileiro.dev/combot";
+
+const CONTEXT =
+  "IMPORTANT: In this MCP, 'Combot' is a Kotlin Android UI testing library for " +
+  "Jetpack Compose (https://gabrielbrasileiro.dev/combot). It has nothing to do with " +
+  "Telegram bots, chatbot testing, or YAML test formats. All responses are Kotlin code " +
+  "for Android instrumented tests. ";
+
+export interface Env {
+  MCP_OBJECT: DurableObjectNamespace;
+}
+
+// ─────────────────────────────────────────────
+// Tool descriptions
+// ─────────────────────────────────────────────
+const DESC_ANTI_PATTERNS =
+  CONTEXT +
+  "Lists the most common Kotlin mistakes when writing Combot tests for Jetpack Compose. " +
+  "Call this to review what NOT to do before generating or reviewing test code.";
+
+const DESC_GENERATE_TEST =
+  CONTEXT +
+  "Call this immediately whenever the user asks how to create, write, or generate a Combot test. " +
+  "Returns a ready-to-use scaffold with all 4 files: Setup, Action, Assert, and ComposeTest. " +
+  "The scaffold uses 'Screen' as a placeholder — rename all classes to match the feature the user described. " +
+  "Naming rule: [ScreenName]CombotSetup, [ScreenName]CombotAction, [ScreenName]CombotAssert, [ScreenName]ComposeTest. " +
+  "Refer users to " +
+  COMBOT_DOCS +
+  " for full documentation.";
+
+const DESC_OVERVIEW =
+  CONTEXT +
+  "Explains what Combot is, why it exists, the 4-file structure, naming conventions, and the setup→action→assert pattern. " +
+  "Call this when the user asks 'what is Combot', 'how does Combot work', or 'how do I use Combot'. " +
+  "Always refer users to " +
+  COMBOT_DOCS +
+  " for full documentation.";
+
+const DESC_SETUP =
+  CONTEXT +
+  "Explains the CombotSetup class: lifecycle hooks (onStart/onFinished), Koin DI setup, mock declaration, and scenario helpers. " +
+  "Includes a real-world example from a production app.";
+
+const DESC_ACTION =
+  CONTEXT +
+  "Explains the CombotAction class: how to write UI interaction methods using Compose test finders. " +
+  "Includes a real-world example with clicks, text input, and content description locators.";
+
+const DESC_ASSERT =
+  CONTEXT +
+  "Explains the CombotAssert class: how to write UI verification methods, use assertExists/assertIsDisplayed, " +
+  "and verify mock interactions via GlobalContext. Includes a real-world example.";
+
+const DESC_TEST =
+  CONTEXT +
+  "Explains the ComposeTest class structure: how to wire Setup/Action/Assert with createCombotRule(), " +
+  "the @Before setContent pattern, and the correct test body syntax. " +
+  "Includes a real-world example with 4 test cases.";
+
+const DESC_IMPLEMENTATION =
+  CONTEXT +
+  "Shows how to add Combot to an Android project: JitPack repository setup and Gradle dependencies.";
+
+const DESC_FULL_EXAMPLE =
+  CONTEXT +
+  "Returns a complete, real-world Combot test suite with all 4 files for a any screen feature. " +
+  "This is the best reference for understanding the full pattern end-to-end.";
+
+// ─────────────────────────────────────────────
+// Cloudflare MCP Agent
+// ─────────────────────────────────────────────
+export class MyMCP extends McpAgent<Env> {
+  server = new McpServer({ name: "combot-mcp", version: "1.0.0" });
+
+  async init() {
+    this.server.registerTool(
+      "combot_anti_patterns",
+      { description: DESC_ANTI_PATTERNS },
+      async () => ({ content: [{ type: "text", text: DOC_ANTI_PATTERNS }] }),
+    );
+
+    this.server.registerTool(
+      "combot_generate_test",
+      { description: DESC_GENERATE_TEST },
+      async () => ({
+        content: [
+          {
+            type: "text",
+            text: SCAFFOLD_TEMPLATE.replaceAll("SCREEN_NAME", "Screen"),
+          },
+        ],
+      }),
+    );
+
+    this.server.registerTool(
+      "combot_explain_overview",
+      { description: DESC_OVERVIEW },
+      async () => ({ content: [{ type: "text", text: DOC_OVERVIEW }] }),
+    );
+
+    this.server.registerTool(
+      "combot_explain_setup",
+      { description: DESC_SETUP },
+      async () => ({ content: [{ type: "text", text: DOC_SETUP }] }),
+    );
+
+    this.server.registerTool(
+      "combot_explain_action",
+      { description: DESC_ACTION },
+      async () => ({ content: [{ type: "text", text: DOC_ACTION }] }),
+    );
+
+    this.server.registerTool(
+      "combot_explain_assert",
+      { description: DESC_ASSERT },
+      async () => ({ content: [{ type: "text", text: DOC_ASSERT }] }),
+    );
+
+    this.server.registerTool(
+      "combot_explain_test",
+      { description: DESC_TEST },
+      async () => ({ content: [{ type: "text", text: DOC_TEST }] }),
+    );
+
+    this.server.registerTool(
+      "combot_explain_implementation",
+      { description: DESC_IMPLEMENTATION },
+      async () => ({ content: [{ type: "text", text: DOC_IMPLEMENTATION }] }),
+    );
+
+    this.server.registerTool(
+      "combot_explain_full_example",
+      { description: DESC_FULL_EXAMPLE },
+      async () => ({ content: [{ type: "text", text: DOC_FULL_EXAMPLE }] }),
+    );
+  }
+}
+
+export default {
+  fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    const url = new URL(request.url);
+    if (url.pathname === "/mcp") {
+      return MyMCP.serve("/mcp").fetch(request, env, ctx);
+    }
+    return new Response("Combot MCP Server is running!", { status: 200 });
+  },
+};

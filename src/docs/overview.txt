@@ -1,0 +1,38 @@
+# Combot — Overview
+Docs: https://gabrielbrasileiro.dev/combot
+Repo: https://github.com/GabrielBrasileiro/combot
+Dependency: androidTestImplementation("com.github.GabrielBrasileiro:combot:VERSION") via JitPack
+
+Combot is a declarative Kotlin UI testing library for Jetpack Compose.
+It enforces a strict setup → action → assert arrangement pattern,
+keeping tests readable, isolated, and maintainable.
+
+## The four files you always create
+
+| File                        | Base class     | Purpose                          |
+|-----------------------------|----------------|----------------------------------|
+| [Screen]CombotSetup.kt      | CombotSetup()  | DI, mocks, lifecycle hooks       |
+| [Screen]CombotAction.kt     | CombotAction() | UI interactions (clicks, inputs) |
+| [Screen]CombotAssert.kt     | CombotAssert() | UI verifications                 |
+| [Screen]ComposeTest.kt      | —              | Test class wiring everything     |
+
+## Naming convention
+- Setup:  [ScreenName]CombotSetup
+- Action: [ScreenName]CombotAction
+- Assert: [ScreenName]CombotAssert
+- Test:   [ScreenName]ComposeTest   ← always ends in ComposeTest
+
+## Test body pattern
+```kotlin
+@Test
+fun tapToDoSomething_shouldDoAnAction_whenCondition(): Unit =
+    with(combotRule.arrangement) {
+        setup {
+            setupAny()
+        } action {
+            tapToDoSomething()
+        } assert {
+            checkCondition()
+        }
+    }
+```

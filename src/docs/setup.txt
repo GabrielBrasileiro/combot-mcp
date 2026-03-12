@@ -1,0 +1,56 @@
+# CombotSetup — [ScreenName]CombotSetup.kt
+Docs: https://gabrielbrasileiro.dev/combot
+
+CombotSetup handles DI initialisation, mock declaration, and test lifecycle.
+
+## Rules
+- Extend CombotSetup() with NO constructor parameters
+- Override onStart() to start Koin and load modules
+- Override onFinished() to stop Koin
+- Declare mocks as private class properties
+- Expose scenario helpers as public functions
+
+## Real-world example
+```kotlin
+import androidx.test.platform.app.InstrumentationRegistry
+import br.com.gabrielbrasileiro.combot.core.CombotSetup
+import br.com.gabrielbrasileiro.example.domain.entity.ProfileData
+import br.com.gabrielbrasileiro.example.domain.repository.ProfileRepository
+import io.mockk.coEvery
+import io.mockk.mockk
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.loadKoinModules
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
+
+class ProfileCombotSetup : CombotSetup() {
+
+    private val profileRepository = mockk<ProfileRepository>()
+
+    override fun onStart() {
+        startKoin {
+            androidContext(InstrumentationRegistry.getInstrumentation().context)
+        }
+        loadKoinModules(module {
+            factory<ProfileRepository> { profileRepository }
+        })
+    }
+
+    override fun onFinished() {
+        stopKoin()
+    }
+
+    fun setupSuccessScenario() {
+        val profileData = ProfileData(
+            name = "Gabriel Brasileiro",
+            email = "gabriel@example.com"
+        )
+        coEvery { profileRepository.getProfile() } returns profileData
+    }
+
+    fun setupErrorScenario() {
+        coEvery { profileRepository.getProfile() } throws Exception()
+    }
+}
+```
