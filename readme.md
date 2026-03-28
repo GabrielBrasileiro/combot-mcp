@@ -4,14 +4,13 @@
 
 <br>
 
+![Android](https://shields.io/badge/Android-3DDC84?logo=Android&logoColor=FFF&style=flat-square)
 ![Language](https://shields.io/badge/TypeScript-3178C6?logo=TypeScript&logoColor=FFF&style=flat-square)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue)](https://opensource.org/licenses/Apache-2.0)
+![License](https://img.shields.io/badge/License-Apache%202.0-D22128?logo=Apache&logoColor=FFF&style=flat-square)
 
 ## Description
 
-The **Combot MCP** (Model Context Protocol) server gives AI assistants direct knowledge of the
-[Combot](https://gabrielbrasileiro.dev/combot) library — its patterns, conventions, and best
-practices — without you needing to explain the library in every prompt.
+The **Combot MCP** (Model Context Protocol) server gives AI assistants direct knowledge of the [Combot](https://gabrielbrasileiro.dev/combot) — its patterns, conventions, and best practices — without you needing to explain the library in every prompt to create your Compose tests.
 
 Once connected in Android Studio, your AI assistant will automatically:
 
