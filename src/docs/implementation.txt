@@ -1,23 +1,42 @@
 # How to add Combot
 
-## 1. settings.gradle.kts — add JitPack
+Combot is published on **Maven Central** (`io.github.gabrielbrasileiro:combot`).
+
+## 1. settings.gradle.kts — make sure mavenCentral() is declared
 ```kotlin
 dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        maven { url = uri("https://jitpack.io") }
+        google()
+        // Add for your project if not declared
+        mavenCentral()
     }
 }
 ```
 
-## 2. build.gradle.kts (app module)
+## 2. build.gradle.kts (module under test)
 ```kotlin
 dependencies {
-    androidTestImplementation("com.github.GabrielBrasileiro:combot:VERSION")
+    androidTestImplementation("io.github.gabrielbrasileiro:combot:VERSION")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 
     // Recommended companions
     androidTestImplementation("io.mockk:mockk-android:<version>")
     androidTestImplementation("io.insert-koin:koin-android:<version>")
+}
+```
+
+## Alternative: version catalog (libs.versions.toml + .kts)
+```toml
+[versions]
+combot = "x.x.x"
+
+[libraries]
+combot = { group = "io.github.gabrielbrasileiro", name = "combot", version.ref = "combot" }
+```
+```kotlin
+dependencies {
+    androidTestImplementation(libs.combot)
 }
 ```

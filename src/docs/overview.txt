@@ -1,7 +1,7 @@
 # Combot — Overview
 Docs: https://gabrielbrasileiro.dev/combot
 Repo: https://github.com/GabrielBrasileiro/combot
-Dependency: androidTestImplementation("com.github.GabrielBrasileiro:combot:VERSION") via JitPack
+Dependency: androidTestImplementation("io.github.gabrielbrasileiro:combot:VERSION") via Maven Central
 
 Combot is a declarative Kotlin UI testing library for Jetpack Compose.
 It enforces a strict setup → action → assert arrangement pattern,
