@@ -1,6 +1,6 @@
 # Complete Combot — Profile Screen Example
 Docs: https://gabrielbrasileiro.dev/combot
-Dependency: androidTestImplementation("com.github.GabrielBrasileiro:combot:1.0.7")
+Dependency: androidTestImplementation("io.github.gabrielbrasileiro:combot:1.1.0")
 
 ─────────────────────────────────────────────
 FILE: ProfileCombotSetup.kt

@@ -15,8 +15,8 @@ import DOC_FULL_EXAMPLE from "./docs/full-example.txt";
 // ─────────────────────────────────────────────
 // 🔖 Version & constants
 // ─────────────────────────────────────────────
-const COMBOT_VERSION = "1.0.7";
-const COMBOT_GROUP = "com.github.GabrielBrasileiro";
+const COMBOT_VERSION = "1.1.0";
+const COMBOT_GROUP = "io.github.gabrielbrasileiro";
 const COMBOT_ARTIFACT = "combot";
 const COMBOT_DEP = `${COMBOT_GROUP}:${COMBOT_ARTIFACT}:${COMBOT_VERSION}`;
 const COMBOT_DOCS = "https://gabrielbrasileiro.dev/combot";
@@ -97,7 +97,7 @@ const DESC_TEST =
 
 const DESC_IMPLEMENTATION =
   CONTEXT +
-  "Shows how to add Combot to an Android project: JitPack repository setup, Gradle dependencies, " +
+  "Shows how to add Combot to an Android project: Maven Central repository setup, Gradle dependencies, " +
   "and that the AI must create Combot sources under androidTest in that same module.";
 
 const DESC_FULL_EXAMPLE =
