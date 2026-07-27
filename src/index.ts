@@ -15,7 +15,7 @@ import DOC_FULL_EXAMPLE from "./docs/full-example.txt";
 // ─────────────────────────────────────────────
 // 🔖 Version & constants
 // ─────────────────────────────────────────────
-const COMBOT_VERSION = "1.0.7";
+const COMBOT_VERSION = "1.1.0";
 const COMBOT_GROUP = "io.github.gabrielbrasileiro";
 const COMBOT_ARTIFACT = "combot";
 const COMBOT_DEP = `${COMBOT_GROUP}:${COMBOT_ARTIFACT}:${COMBOT_VERSION}`;
