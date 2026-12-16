@@ -106,22 +106,45 @@ const DESC_FULL_EXAMPLE =
   "If the AI copies this into the project, every file must go under androidTest in the module under test. " +
   "This is the best reference for understanding the full pattern end-to-end.";
 
+/** Every tool only returns static documentation. */
+const READ_ONLY = { readOnlyHint: true };
+
 // ─────────────────────────────────────────────
 // Cloudflare MCP Agent
 // ─────────────────────────────────────────────
 export class MyMCP extends McpAgent<Env> {
-  server = new McpServer({ name: "combot-mcp", version: "1.0.0" });
+  server = new McpServer({
+    name: "combot-mcp",
+    title: "Combot",
+    version: "1.0.0",
+    websiteUrl: "https://gabrielbrasileiro.dev/combot-mcp",
+    icons: [
+      {
+        src: "https://gabrielbrasileiro.dev/combot-mcp-icon.png",
+        mimeType: "image/png",
+        sizes: ["912x914"],
+      },
+    ],
+  });
 
   async init() {
     this.server.registerTool(
       "combot_anti_patterns",
-      { description: DESC_ANTI_PATTERNS },
+      {
+        title: "Combot anti-patterns",
+        description: DESC_ANTI_PATTERNS,
+        annotations: READ_ONLY,
+      },
       async () => ({ content: [{ type: "text", text: DOC_ANTI_PATTERNS }] }),
     );
 
     this.server.registerTool(
       "combot_generate_test",
-      { description: DESC_GENERATE_TEST },
+      {
+        title: "Generate Combot test",
+        description: DESC_GENERATE_TEST,
+        annotations: READ_ONLY,
+      },
       async () => ({
         content: [
           {
@@ -141,43 +164,71 @@ export class MyMCP extends McpAgent<Env> {
 
     this.server.registerTool(
       "combot_explain_overview",
-      { description: DESC_OVERVIEW },
+      {
+        title: "Explain Combot overview",
+        description: DESC_OVERVIEW,
+        annotations: READ_ONLY,
+      },
       async () => ({ content: [{ type: "text", text: DOC_OVERVIEW }] }),
     );
 
     this.server.registerTool(
       "combot_explain_setup",
-      { description: DESC_SETUP },
+      {
+        title: "Explain Combot setup",
+        description: DESC_SETUP,
+        annotations: READ_ONLY,
+      },
       async () => ({ content: [{ type: "text", text: DOC_SETUP }] }),
     );
 
     this.server.registerTool(
       "combot_explain_action",
-      { description: DESC_ACTION },
+      {
+        title: "Explain Combot action",
+        description: DESC_ACTION,
+        annotations: READ_ONLY,
+      },
       async () => ({ content: [{ type: "text", text: DOC_ACTION }] }),
     );
 
     this.server.registerTool(
       "combot_explain_assert",
-      { description: DESC_ASSERT },
+      {
+        title: "Explain Combot assert",
+        description: DESC_ASSERT,
+        annotations: READ_ONLY,
+      },
       async () => ({ content: [{ type: "text", text: DOC_ASSERT }] }),
     );
 
     this.server.registerTool(
       "combot_explain_test",
-      { description: DESC_TEST },
+      {
+        title: "Explain Combot test",
+        description: DESC_TEST,
+        annotations: READ_ONLY,
+      },
       async () => ({ content: [{ type: "text", text: DOC_TEST }] }),
     );
 
     this.server.registerTool(
       "combot_explain_implementation",
-      { description: DESC_IMPLEMENTATION },
+      {
+        title: "Explain Combot implementation",
+        description: DESC_IMPLEMENTATION,
+        annotations: READ_ONLY,
+      },
       async () => ({ content: [{ type: "text", text: DOC_IMPLEMENTATION }] }),
     );
 
     this.server.registerTool(
       "combot_explain_full_example",
-      { description: DESC_FULL_EXAMPLE },
+      {
+        title: "Show Combot full example",
+        description: DESC_FULL_EXAMPLE,
+        annotations: READ_ONLY,
+      },
       async () => ({ content: [{ type: "text", text: DOC_FULL_EXAMPLE }] }),
     );
   }

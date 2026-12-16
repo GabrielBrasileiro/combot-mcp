@@ -15,8 +15,8 @@
     "build"
   ],
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Gabriel Brasileiro",
+  "license": "Apache-2.0",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.26.0",
     "agents": "^0.7.6",
