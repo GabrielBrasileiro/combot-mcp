@@ -1,6 +1,6 @@
 // Combot scaffold — https://gabrielbrasileiro.dev/combot
 // Dependency: androidTestImplementation("io.github.gabrielbrasileiro:combot:VERSION")
-// FOR THE AI: Create these files under src/androidTest/java/<package>/ in the Gradle module under test (not src/test).
+// Location: src/androidTest/java/<package>/ in the Gradle module under test (not src/test).
 // Rename all 'SCREEN_NAME' occurrences to your feature name
 
 // FILE: SCREEN_NAMECombotSetup.kt
