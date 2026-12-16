@@ -16,6 +16,11 @@ keeping tests readable, isolated, and maintainable.
 | [Screen]CombotAssert.kt     | CombotAssert() | UI verifications                 |
 | [Screen]ComposeTest.kt      | —              | Test class wiring everything     |
 
+## Where test files go
+Combot tests are instrumented tests: put them under `src/androidTest/java/<package>/`
+of the Gradle module whose UI is tested (the module that declares Combot as
+`androidTestImplementation`), never under `src/test`.
+
 ## Naming convention
 - Setup:  [ScreenName]CombotSetup
 - Action: [ScreenName]CombotAction

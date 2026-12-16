@@ -62,6 +62,24 @@ https://developer.android.com/studio/gemini/add-mcp-server
 
 ---
 
+## Adding to Claude
+
+This repository is also a Claude plugin. It contains:
+
+- `.mcp.json`: connects Claude to the remote server at `https://combot-mcp.gabriel-89e.workers.dev/mcp` over HTTP, with no authentication.
+- `skills/combot/SKILL.md`: a skill that tells Claude when to use the Combot tools and where Combot test files belong in an Android project.
+
+The plugin runs nothing on your machine.
+
+## Data and privacy
+
+- **What is sent:** when a client connects, it sends the standard MCP initialization message (client name, version and supported protocol features) and the name of each tool it calls. The tools take no arguments, so no prompts, source code or files are sent.
+- **What comes back:** static Kotlin documentation and code examples about Combot.
+- **What is stored:** a session identifier and the initialization message, kept by the hosting provider to keep the connection working. They are deleted when the client ends the session; if it doesn't, they stay with no automatic expiry. The hosting provider also processes technical request data such as IP address and time.
+- **What is not done:** no accounts, no tracking cookies, no analytics, no advertising, and no data is sold.
+
+---
+
 ## About
 
 For full documentation, examples, and guides visit:
