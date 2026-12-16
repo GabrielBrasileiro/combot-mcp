@@ -106,7 +106,7 @@ export class MyMCP extends McpAgent<Env> {
       {
         title: "Combot anti-patterns",
         description: DESC_ANTI_PATTERNS,
-        annotations: READ_ONLY,
+        annotations: { title: "Combot anti-patterns", ...READ_ONLY },
       },
       async () => ({ content: [{ type: "text", text: DOC_ANTI_PATTERNS }] }),
     );
@@ -116,7 +116,7 @@ export class MyMCP extends McpAgent<Env> {
       {
         title: "Generate Combot test",
         description: DESC_GENERATE_TEST,
-        annotations: READ_ONLY,
+        annotations: { title: "Generate Combot test", ...READ_ONLY },
       },
       async () => ({
         content: [
@@ -139,7 +139,7 @@ export class MyMCP extends McpAgent<Env> {
       {
         title: "Explain Combot overview",
         description: DESC_OVERVIEW,
-        annotations: READ_ONLY,
+        annotations: { title: "Explain Combot overview", ...READ_ONLY },
       },
       async () => ({ content: [{ type: "text", text: DOC_OVERVIEW }] }),
     );
@@ -149,7 +149,7 @@ export class MyMCP extends McpAgent<Env> {
       {
         title: "Explain Combot setup",
         description: DESC_SETUP,
-        annotations: READ_ONLY,
+        annotations: { title: "Explain Combot setup", ...READ_ONLY },
       },
       async () => ({ content: [{ type: "text", text: DOC_SETUP }] }),
     );
@@ -159,7 +159,7 @@ export class MyMCP extends McpAgent<Env> {
       {
         title: "Explain Combot action",
         description: DESC_ACTION,
-        annotations: READ_ONLY,
+        annotations: { title: "Explain Combot action", ...READ_ONLY },
       },
       async () => ({ content: [{ type: "text", text: DOC_ACTION }] }),
     );
@@ -169,7 +169,7 @@ export class MyMCP extends McpAgent<Env> {
       {
         title: "Explain Combot assert",
         description: DESC_ASSERT,
-        annotations: READ_ONLY,
+        annotations: { title: "Explain Combot assert", ...READ_ONLY },
       },
       async () => ({ content: [{ type: "text", text: DOC_ASSERT }] }),
     );
@@ -179,7 +179,7 @@ export class MyMCP extends McpAgent<Env> {
       {
         title: "Explain Combot test",
         description: DESC_TEST,
-        annotations: READ_ONLY,
+        annotations: { title: "Explain Combot test", ...READ_ONLY },
       },
       async () => ({ content: [{ type: "text", text: DOC_TEST }] }),
     );
@@ -189,7 +189,7 @@ export class MyMCP extends McpAgent<Env> {
       {
         title: "Explain Combot implementation",
         description: DESC_IMPLEMENTATION,
-        annotations: READ_ONLY,
+        annotations: { title: "Explain Combot implementation", ...READ_ONLY },
       },
       async () => ({ content: [{ type: "text", text: DOC_IMPLEMENTATION }] }),
     );
@@ -199,7 +199,7 @@ export class MyMCP extends McpAgent<Env> {
       {
         title: "Show Combot full example",
         description: DESC_FULL_EXAMPLE,
-        annotations: READ_ONLY,
+        annotations: { title: "Show Combot full example", ...READ_ONLY },
       },
       async () => ({ content: [{ type: "text", text: DOC_FULL_EXAMPLE }] }),
     );
