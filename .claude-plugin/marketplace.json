@@ -1,0 +1,16 @@
+{
+  "name": "combot",
+  "description": "Combot tools for Claude: write Jetpack Compose UI tests with the Combot library",
+  "owner": {
+    "name": "Gabriel Brasileiro",
+    "url": "https://gabrielbrasileiro.dev"
+  },
+  "plugins": [
+    {
+      "name": "combot-mcp",
+      "source": "./",
+      "description": "Write Combot UI tests for Jetpack Compose",
+      "version": "1.0.0"
+    }
+  ]
+}
