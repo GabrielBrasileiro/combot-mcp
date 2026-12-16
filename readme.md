@@ -81,7 +81,7 @@ Install the plugin, with its tools and skill:
 
 ```bash
 claude plugin marketplace add GabrielBrasileiro/combot-mcp
-claude plugin install combot@combot
+claude plugin install combot@gabriel-brasileiro
 ```
 
 Or add only the server:
