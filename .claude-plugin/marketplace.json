@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "combot-mcp",
+      "name": "combot",
       "source": "./",
       "description": "Write Combot UI tests for Jetpack Compose",
       "version": "1.0.0"

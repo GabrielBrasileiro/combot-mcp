@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "combot-mcp": {
+    "combot": {
       "type": "http",
       "url": "https://combot-mcp.gabriel-89e.workers.dev/mcp"
     }
