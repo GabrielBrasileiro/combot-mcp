@@ -1,5 +1,5 @@
 {
-  "name": "combot-mcp",
+  "name": "combot",
   "displayName": "Combot",
   "version": "1.0.0",
   "description": "Write Combot UI tests for Jetpack Compose",
