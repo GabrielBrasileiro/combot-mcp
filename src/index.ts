@@ -95,7 +95,7 @@ export class MyMCP extends McpAgent<Env> {
       {
         src: "https://gabrielbrasileiro.dev/combot-mcp-icon.png",
         mimeType: "image/png",
-        sizes: ["912x914"],
+        sizes: ["512x512"],
       },
     ],
   });
