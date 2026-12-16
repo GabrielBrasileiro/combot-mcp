@@ -71,6 +71,25 @@ This repository is also a Claude plugin. It contains:
 
 The plugin runs nothing on your machine.
 
+### Claude app
+
+Add Combot from the Claude connectors directory: <https://claude.ai/directory/combot>
+
+### Claude Code
+
+Install the plugin, with its tools and skill:
+
+```bash
+claude plugin marketplace add GabrielBrasileiro/combot-mcp
+claude plugin install combot-mcp@combot
+```
+
+Or add only the server:
+
+```bash
+claude mcp add --transport http --scope user combot https://combot-mcp.gabriel-89e.workers.dev/mcp
+```
+
 ## Data and privacy
 
 - **What is sent:** when a client connects, it sends the standard MCP initialization message (client name, version and supported protocol features) and the name of each tool it calls. The tools take no arguments, so no prompts, source code or files are sent.
